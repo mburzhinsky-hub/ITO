@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+  />
+  <title>ВИЖУ — ИТО процесс</title>
+
+  <meta name="theme-color" content="#060b16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ВИЖУ" />
+
+  <style>
+    :root{
+      --bg:#050914;
+      --bg-2:#091120;
+      --panel:rgba(10,18,35,.78);
+      --panel-2:rgba(14,24,45,.88);
+      --line:rgba(130,185,255,.14);
+      --line-strong:rgba(130,185,255,.28);
+      --text:#eef5ff;
+      --muted:rgba(220,232,255,.62);
+      --muted-2:rgba(220,232,255,.42);
+      --accent:#7ecbff;
+      --accent-2:#4ea6ff;
+      --accent-3:#9be7ff;
+      --ok:#85f7c6;
+      --warn:#ffd98a;
+      --shadow:0 20px 60px rgba(0,0,0,.45);
+      --safe-top:max(14px, env(safe-area-inset-top));
+      --safe-bottom:max(18px, env(safe-area-inset-bottom));
+      --radius:24px;
+      --radius-sm:16px;
+      --radius-xs:12px;
+    }
+
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    body{
+      min-height:100vh;
+      background:
+        radial-gradient(1200px 700px at 50% -10%, rgba(63,126,255,.18), transparent 48%),
+        radial-gradient(700px 600px at 100% 10%, rgba(0,201,255,.12), transparent 40%),
+        linear-gradient(180deg, #060a14 0%, #050914 50%, #05070d 100%);
+      overflow:hidden;
+    }
+
+    .app{
+      position:relative;
+      width:100%;
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+    }
+
+    .gridFx{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(126,203,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(126,203,255,.045) 1px, transparent 1px);
+      background-size:24px 24px;
+      mask-image:linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.25));
+      opacity:.35;
+    }
+
+    .header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      padding:
+        calc(var(--safe-top) + 6px)
+        16px
+        14px;
+      background:linear-gradient(180deg, rgba(5,9,20,.92), rgba(5,9,20,.74));
+      backdrop-filter:blur(18px) saturate(140%);
+      border-bottom:1px solid rgba(126,203,255,.10);
+    }
+
+    .brandRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(166,235,255,.26), rgba(89,165,255,.08) 45%, transparent 62%),
+        linear-gradient(180deg, rgba(15,30,55,.95), rgba(8,15,28,.95));
+      border:1px solid rgba(126,203,255,.18);
+      box-shadow:
+        inset 0 0 24px rgba(126,203,255,.10),
+        0 0 30px rgba(78,166,255,.14);
+      display:grid;place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .logo:before{
+      content:"";
+      width:18px;height:18px;border-radius:50%;
+      border:2px solid rgba(158,226,255,.95);
+      box-shadow:0 0 14px rgba(126,203,255,.5);
+      opacity:.95;
+    }
+
+    .logo:after{
+      content:"";
+      position:absolute;
+      width:28px;height:16px;
+      border:2px solid rgba(158,226,255,.95);
+      border-radius:50% / 60%;
+      box-shadow:0 0 16px rgba(126,203,255,.35);
+    }
+
+    .brandText{
+      min-width:0;
+    }
+
+    .brandTitle{
+      font-size:22px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:.02em;
+    }
+
+    .brandSub{
+      margin-top:4px;
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .headerAction{
+      display:flex;gap:8px;align-items:center;
+    }
+
+    .iconBtn{
+      appearance:none;border:none;cursor:pointer;
+      width:42px;height:42px;border-radius:14px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(126,203,255,.14);
+      color:var(--text);
+      display:grid;place-items:center;
+      box-shadow:inset 0 0 18px rgba(126,203,255,.06);
+    }
+
+    .iconBtn svg{width:19px;height:19px;opacity:.95}
+
+    .hero{
+      padding:14px 16px 12px;
+      border-top:1px solid rgba(126,203,255,.07);
+      margin-top:12px;
+      border-radius:22px;
+      background:
+        linear-gradient(180deg, rgba(12,24,46,.72), rgba(8,15,28,.72));
+      border:1px solid rgba(126,203,255,.12);
+      box-shadow:var(--shadow), inset 0 0 40px rgba(126,203,255,.05);
+    }
+
+    .heroTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:14px;
+    }
+
+    .heroTitle{
+      font-size:24px;
+      font-weight:900;
+      line-height:1.05;
+      letter-spacing:-.03em;
+      margin:0;
+    }
+
+    .heroDesc{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.4;
+      max-width:90%;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(126,203,255,.16);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      font-size:12px;
+      white-space:nowrap;
+    }
+
+    .chip .dot{
+      width:8px;height:8px;border-radius:999px;background:var(--accent);
+      box-shadow:0 0 10px rgba(126,203,255,.8);
+    }
+
+    .searchWrap{
+      padding:10px 16px 12px;
+      position:sticky;
+      top:132px;
+      z-index:15;
+      background:linear-gradient(180deg, rgba(5,9,20,.92), rgba(5,9,20,.72));
+      backdrop-filter:blur(18px);
+    }
+
+    .search{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      height:50px;
+      padding:0 14px;
+      border-radius:16px;
+      border:1px solid rgba(126,203,255,.14);
+      background:rgba(255,255,255,.04);
+      box-shadow:inset 0 0 24px rgba(126,203,255,.04);
+    }
+
+    .search svg{width:18px;height:18px;color:var(--muted)}
+    .search input{
+      width:100%;border:none;outline:none;background:transparent;color:var(--text);
+      font-size:15px;
+    }
+    .search input::placeholder{color:var(--muted-2)}
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      padding:0 16px 12px;
+    }
+
+    .tab{
+      flex:1;
+      appearance:none;
+      border:none;
+      cursor:pointer;
+      height:42px;
+      border-radius:14px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(126,203,255,.10);
+      color:var(--muted);
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:.01em;
+    }
+
+    .tab.active{
+      color:var(--text);
+      background:linear-gradient(180deg, rgba(34,76,142,.72), rgba(15,33,62,.86));
+      border-color:rgba(126,203,255,.28);
+      box-shadow:
+        inset 0 0 24px rgba(126,203,255,.08),
+        0 0 24px rgba(78,166,255,.10);
+    }
+
+    .content{
+      flex:1;
+      overflow:auto;
+      padding:0 16px calc(98px + var(--safe-bottom));
+      position:relative;
+      z-index:1;
+      scroll-behavior:smooth;
+    }
+
+    .content::-webkit-scrollbar{width:0;height:0}
+
+    .screen{display:none}
+    .screen.active{display:block}
+
+    .sectionTitle{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin:8px 0 12px;
+    }
+
+    .sectionTitle h2{
+      margin:0;
+      font-size:18px;
+      font-weight:850;
+      letter-spacing:-.02em;
+    }
+
+    .sectionHint{
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .stageList{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .stageCard{
+      position:relative;
+      border-radius:22px;
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(12,21,40,.92), rgba(8,14,28,.92));
+      border:1px solid rgba(126,203,255,.12);
+      box-shadow:var(--shadow), inset 0 0 26px rgba(126,203,255,.04);
+    }
+
+    .stageHead{
+      padding:16px 16px 12px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      cursor:pointer;
+      user-select:none;
+    }
+
+    .stageIndex{
+      width:46px;height:46px;flex:0 0 auto;
+      border-radius:16px;
+      display:grid;place-items:center;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(155,231,255,.18), rgba(78,166,255,.06) 48%, transparent 72%),
+        linear-gradient(180deg, rgba(19,37,69,.96), rgba(10,18,35,.96));
+      border:1px solid rgba(126,203,255,.20);
+      color:var(--accent-3);
+      font-weight:900;
+      letter-spacing:.02em;
+      box-shadow:0 0 18px rgba(78,166,255,.12);
+    }
+
+    .stageMeta{min-width:0;flex:1}
+    .stageName{
+      margin:0;
+      font-size:17px;
+      font-weight:850;
+      letter-spacing:-.02em;
+      line-height:1.1;
+    }
+    .stageDesc{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.35;
+    }
+
+    .stageArrow{
+      width:34px;height:34px;flex:0 0 auto;
+      display:grid;place-items:center;
+      border-radius:12px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(126,203,255,.10);
+      transition:.2s ease;
+    }
+
+    .stageCard.expanded .stageArrow{transform:rotate(180deg)}
+    .stageBody{
+      max-height:0;
+      overflow:hidden;
+      transition:max-height .28s ease;
+      border-top:1px solid rgba(126,203,255,.08);
+    }
+    .stageCard.expanded .stageBody{max-height:1200px}
+
+    .stepList{
+      padding:10px 12px 12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .stepCard{
+      border-radius:18px;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(126,203,255,.10);
+      padding:14px;
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+      cursor:pointer;
+      transition:.18s ease;
+    }
+
+    .stepCard:active{transform:scale(.995)}
+    .stepCard:hover{border-color:rgba(126,203,255,.22)}
+
+    .stepId{
+      min-width:62px;
+      padding:8px 10px;
+      border-radius:12px;
+      background:linear-gradient(180deg, rgba(23,50,92,.95), rgba(13,26,49,.95));
+      border:1px solid rgba(126,203,255,.18);
+      color:var(--accent-3);
+      font-size:12px;
+      font-weight:800;
+      text-align:center;
+      letter-spacing:.03em;
+      box-shadow:inset 0 0 20px rgba(126,203,255,.06);
+    }
+
+    .stepMain{
+      flex:1;min-width:0;
+    }
+
+    .stepTitle{
+      font-size:15px;
+      line-height:1.3;
+      font-weight:760;
+      margin:0;
+    }
+
+    .stepMini{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+
+    .mini{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:11px;
+      color:var(--muted);
+      border:1px solid rgba(126,203,255,.10);
+      background:rgba(255,255,255,.035);
+    }
+
+    .mini strong{color:var(--text);font-weight:700}
+
+    .myRoleHead{
+      margin:4px 0 14px;
+      padding:14px;
+      border-radius:20px;
+      background:linear-gradient(180deg, rgba(12,24,46,.74), rgba(8,15,28,.76));
+      border:1px solid rgba(126,203,255,.12);
+    }
+
+    .roles{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .roleBtn{
+      min-height:52px;
+      border-radius:16px;
+      border:1px solid rgba(126,203,255,.12);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      font-size:13px;
+      font-weight:700;
+      padding:0 12px;
+      cursor:pointer;
+    }
+
+    .roleBtn.active{
+      background:linear-gradient(180deg, rgba(34,76,142,.72), rgba(15,33,62,.86));
+      border-color:rgba(126,203,255,.30);
+      box-shadow:0 0 24px rgba(78,166,255,.10);
+    }
+
+    .roleSteps{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .mapCard{
+      border-radius:24px;
+      overflow:hidden;
+      background:linear-gradient(180deg, rgba(10,18,35,.86), rgba(7,12,24,.96));
+      border:1px solid rgba(126,203,255,.12);
+      box-shadow:var(--shadow), inset 0 0 34px rgba(126,203,255,.04);
+      padding:16px;
+    }
+
+    .mapTop{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      margin-bottom:14px;
+    }
+
+    .mapTitle{
+      margin:0;font-size:17px;font-weight:850;letter-spacing:-.02em;
+    }
+
+    .legend{
+      display:flex;gap:8px;flex-wrap:wrap;
+    }
+
+    .legend .mini{font-size:10px;padding:6px 8px}
+
+    .miniMap{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      position:relative;
+      padding-left:10px;
+    }
+
+    .miniMap:before{
+      content:"";
+      position:absolute;
+      left:20px;
+      top:8px;
+      bottom:8px;
+      width:2px;
+      background:linear-gradient(180deg, rgba(126,203,255,.28), rgba(126,203,255,.06));
+      box-shadow:0 0 18px rgba(78,166,255,.16);
+      border-radius:999px;
+    }
+
+    .mapStage{
+      position:relative;
+      padding-left:32px;
+    }
+
+    .mapStage:before{
+      content:"";
+      position:absolute;
+      left:13px;
+      top:18px;
+      width:16px;height:16px;border-radius:50%;
+      background:radial-gradient(circle at 50% 50%, rgba(155,231,255,.95), rgba(78,166,255,.55));
+      box-shadow:0 0 22px rgba(78,166,255,.5);
+      border:2px solid rgba(198,236,255,.75);
+    }
+
+    .mapStageCard{
+      border-radius:18px;
+      padding:14px;
+      border:1px solid rgba(126,203,255,.10);
+      background:rgba(255,255,255,.03);
+    }
+
+    .mapStageName{
+      font-size:15px;font-weight:780;margin:0 0 10px;
+    }
+
+    .mapStepRow{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .mapStep{
+      padding:8px 10px;
+      border-radius:12px;
+      border:1px solid rgba(126,203,255,.10);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      font-size:11px;
+      cursor:pointer;
+    }
+
+    .mapStep strong{
+      color:var(--accent-3);
+      margin-right:6px;
+    }
+
+    .empty{
+      padding:18px;
+      border-radius:18px;
+      border:1px dashed rgba(126,203,255,.16);
+      color:var(--muted);
+      text-align:center;
+      background:rgba(255,255,255,.02);
+    }
+
+    .bottomBar{
+      position:fixed;
+      left:16px;
+      right:16px;
+      bottom:calc(14px + var(--safe-bottom));
+      z-index:30;
+      height:68px;
+      border-radius:24px;
+      background:linear-gradient(180deg, rgba(12,24,46,.92), rgba(8,15,28,.96));
+      border:1px solid rgba(126,203,255,.16);
+      box-shadow:0 18px 60px rgba(0,0,0,.5), inset 0 0 34px rgba(126,203,255,.06);
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      padding:8px;
+      gap:8px;
+    }
+
+    .navBtn{
+      border:none;
+      background:transparent;
+      color:var(--muted);
+      border-radius:18px;
+      cursor:pointer;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:5px;
+      font-size:11px;
+      font-weight:700;
+    }
+
+    .navBtn svg{width:18px;height:18px}
+    .navBtn.active{
+      color:var(--text);
+      background:linear-gradient(180deg, rgba(34,76,142,.72), rgba(15,33,62,.86));
+      border:1px solid rgba(126,203,255,.24);
+      box-shadow:inset 0 0 22px rgba(126,203,255,.08);
+    }
+
+    .sheetBackdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.48);
+      backdrop-filter:blur(8px);
+      opacity:0;
+      pointer-events:none;
+      transition:.2s ease;
+      z-index:50;
+    }
+
+    .sheetBackdrop.open{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .sheet{
+      position:fixed;
+      left:0;right:0;bottom:0;
+      z-index:60;
+      transform:translateY(102%);
+      transition:transform .26s ease;
+      padding:0 12px calc(12px + var(--safe-bottom));
+      pointer-events:none;
+    }
+
+    .sheet.open{
+      transform:translateY(0);
+      pointer-events:auto;
+    }
+
+    .sheetCard{
+      border-radius:28px 28px 22px 22px;
+      background:linear-gradient(180deg, rgba(11,19,36,.98), rgba(7,12,24,.98));
+      border:1px solid rgba(126,203,255,.16);
+      box-shadow:0 24px 80px rgba(0,0,0,.56), inset 0 0 42px rgba(126,203,255,.05);
+      overflow:hidden;
+      max-height:78vh;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .sheetHandle{
+      width:48px;height:5px;border-radius:999px;
+      background:rgba(215,232,255,.22);
+      margin:10px auto 8px;
+      flex:0 0 auto;
+    }
+
+    .sheetHead{
+      padding:0 16px 14px;
+      border-bottom:1px solid rgba(126,203,255,.08);
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+    }
+
+    .sheetId{
+      min-width:72px;
+      padding:10px 12px;
+      border-radius:14px;
+      background:linear-gradient(180deg, rgba(23,50,92,.95), rgba(13,26,49,.95));
+      border:1px solid rgba(126,203,255,.18);
+      color:var(--accent-3);
+      text-align:center;
+      font-size:13px;
+      font-weight:900;
+      letter-spacing:.04em;
+    }
+
+    .sheetTitleWrap{flex:1;min-width:0}
+    .sheetTitle{
+      margin:2px 0 0;
+      font-size:20px;
+      line-height:1.15;
+      font-weight:900;
+      letter-spacing:-.03em;
+    }
+
+    .sheetSub{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.35;
+    }
+
+    .sheetClose{
+      border:none;background:rgba(255,255,255,.04);color:var(--text);
+      width:40px;height:40px;border-radius:14px;cursor:pointer;
+      border:1px solid rgba(126,203,255,.12);
+      flex:0 0 auto;
+    }
+
+    .sheetBody{
+      overflow:auto;
+      padding:14px 16px 18px;
+    }
+    .sheetBody::-webkit-scrollbar{width:0;height:0}
+
+    .infoGrid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-bottom:12px;
+    }
+
+    .infoCard{
+      border-radius:18px;
+      padding:12px;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(126,203,255,.10);
+      min-height:90px;
+    }
+
+    .infoLabel{
+      color:var(--muted-2);
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:8px;
+    }
+
+    .infoValue{
+      font-size:14px;
+      line-height:1.35;
+      font-weight:740;
+    }
+
+    .block{
+      margin-top:12px;
+      border-radius:20px;
+      padding:14px;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(126,203,255,.10);
+    }
+
+    .blockTitle{
+      margin:0 0 10px;
+      font-size:13px;
+      color:var(--muted-2);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-weight:800;
+    }
+
+    .blockText{
+      margin:0;
+      font-size:15px;
+      line-height:1.45;
+    }
+
+    .tagRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .tag{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(126,203,255,.12);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      font-size:12px;
+      font-weight:650;
+    }
+
+    .chain{
+      display:grid;
+      gap:10px;
+    }
+
+    .chainItem{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      border-radius:16px;
+      padding:12px;
+      background:rgba(255,255,255,.025);
+      border:1px solid rgba(126,203,255,.08);
+    }
+
+    .chainKey{
+      min-width:74px;
+      color:var(--accent-3);
+      font-size:11px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      padding-top:3px;
+    }
+
+    .chainVal{
+      font-size:14px;
+      line-height:1.4;
+      color:var(--text);
+    }
+
+    .actionRow{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .actionBtn{
+      height:48px;
+      border-radius:16px;
+      border:1px solid rgba(126,203,255,.14);
+      background:rgba(255,255,255,.04);
+      color:var(--text);
+      font-size:14px;
+      font-weight:760;
+      cursor:pointer;
+    }
+
+    .note{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:16px;
+      background:rgba(126,203,255,.06);
+      border:1px solid rgba(126,203,255,.10);
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.4;
+    }
+
+    @media (min-width:768px){
+      body{display:flex;justify-content:center}
+      .app{
+        max-width:430px;
+        border-left:1px solid rgba(126,203,255,.08);
+        border-right:1px solid rgba(126,203,255,.08);
+        box-shadow:0 0 0 1px rgba(126,203,255,.04), 0 24px 100px rgba(0,0,0,.45);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="gridFx"></div>
+
+    <header class="header">
+      <div class="brandRow">
+        <div class="brand">
+          <div class="logo"></div>
+          <div class="brandText">
+            <div class="brandTitle">ВИЖУ</div>
+            <div class="brandSub">ITO workflow / role clarity</div>
+          </div>
+        </div>
+
+        <div class="headerAction">
+          <button class="iconBtn" id="openHelpBtn" aria-label="Помощь">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.5 9.2a2.7 2.7 0 1 1 4.1 2.3c-.94.6-1.6 1.1-1.6 2.2"></path>
+              <circle cx="12" cy="17.2" r="1"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="heroTop">
+          <div>
+            <h1 class="heroTitle">Процесс ИТО</h1>
+            <div class="heroDesc">
+              Не трекер статусов, а рабочая карта ответственности:
+              <strong>кто делает</strong>, <strong>что получает на вход</strong>,
+              <strong>что передаёт дальше</strong>.
+            </div>
+          </div>
+          <div class="chip">
+            <span class="dot"></span>
+            <span>Без конфликта ролей</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="searchWrap">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input id="searchInput" type="text" placeholder="Поиск по этапам, ID, действиям и ролям" />
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-screen="stages">Этапы</button>
+      <button class="tab" data-screen="role">Моя роль</button>
+      <button class="tab" data-screen="map">Карта</button>
+    </div>
+
+    <main class="content" id="content">
+      <section class="screen active" id="screen-stages">
+        <div class="sectionTitle">
+          <h2>Этапы процесса</h2>
+          <div class="sectionHint">P0–P7</div>
+        </div>
+        <div class="stageList" id="stageList"></div>
+      </section>
+
+      <section class="screen" id="screen-role">
+        <div class="myRoleHead">
+          <div class="sectionTitle" style="margin:0">
+            <h2>Моя роль</h2>
+            <div class="sectionHint">Показывает только ваши шаги</div>
+          </div>
+
+          <div class="roles" id="roleButtons"></div>
+        </div>
+
+        <div class="roleSteps" id="roleSteps"></div>
+      </section>
+
+      <section class="screen" id="screen-map">
+        <div class="mapCard">
+          <div class="mapTop">
+            <h2 class="mapTitle">Карта процесса</h2>
+            <div class="legend">
+              <span class="mini"><strong>ID</strong> шаг</span>
+              <span class="mini"><strong>тап</strong> открыть карточку</span>
+            </div>
+          </div>
+
+          <div class="miniMap" id="miniMap"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottomBar">
+      <button class="navBtn active" data-screen="stages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <span>Этапы</span>
+      </button>
+      <button class="navBtn" data-screen="role">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path>
+          <path d="M4 20a8 8 0 0 1 16 0"></path>
+        </svg>
+        <span>Моя роль</span>
+      </button>
+      <button class="navBtn" data-screen="map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 7.5 9 4l6 3.5L21 4v12.5L15 20l-6-3.5L3 20V7.5Z"></path>
+          <path d="M9 4v12.5M15 7.5V20"></path>
+        </svg>
+        <span>Карта</span>
+      </button>
+    </nav>
+
+    <div class="sheetBackdrop" id="sheetBackdrop"></div>
+
+    <div class="sheet" id="sheet">
+      <div class="sheetCard">
+        <div class="sheetHandle"></div>
+        <div class="sheetHead">
+          <div class="sheetId" id="sheetId">P0.01</div>
+          <div class="sheetTitleWrap">
+            <div class="sheetTitle" id="sheetTitle">Название шага</div>
+            <div class="sheetSub" id="sheetSubtitle">Этап и краткое описание</div>
+          </div>
+          <button class="sheetClose" id="sheetClose" aria-label="Закрыть">✕</button>
+        </div>
+        <div class="sheetBody" id="sheetBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = [
+      {
+        id: "P0",
+        name: "Старт проекта",
+        description: "Первичный вход, фиксация запроса и определение техвладельца.",
+        steps: [
+          {
+            id: "P0.01",
+            title: "Запрос получен",
+            role: "РП",
+            participants: ["ИТО"],
+            input: "Инициатива проекта / входящий запрос",
+            action: "Принять и зарегистрировать факт появления запроса.",
+            output: "Подтверждённый вход в процесс",
+            next: "P0.02",
+            artifacts: ["Исходный запрос", "Письмо / сообщение / вводная"],
+            purpose: "Зафиксировать начало работы без потери исходного контекста."
+          },
+          {
+            id: "P0.02",
+            title: "Зафиксировать запрос",
+            role: "РП",
+            participants: ["ИТО"],
+            input: "Подтверждённый входящий запрос",
+            action: "Описать задачу, границы, базовые вводные и ожидания.",
+            output: "Формализованный запрос",
+            next: "P0.03",
+            artifacts: ["Описание запроса", "Базовое ТЗ / вводные"],
+            purpose: "Сделать запрос понятным и однозначным для дальнейшей работы."
+          },
+          {
+            id: "P0.03",
+            title: "Проверка достаточности данных",
+            role: "ИТО",
+            participants: ["РП"],
+            input: "Формализованный запрос",
+            action: "Проверить, хватает ли данных для старта технической проработки.",
+            output: "Решение: данных достаточно / нужен дозапрос",
+            next: "P0.05",
+            artifacts: ["Перечень недостающих данных", "Комментарий по полноте"],
+            purpose: "Убрать разночтения и не запускать работу на неполной информации."
+          },
+          {
+            id: "P0.05",
+            title: "Назначить техвладельца",
+            role: "Руководитель ИТО",
+            participants: ["ИТО", "РП"],
+            input: "Понятный и проверенный запрос",
+            action: "Определить технического владельца этапов и зону ответственности.",
+            output: "Назначенный техвладелец",
+            next: "P1.01",
+            artifacts: ["Назначение ответственного", "Зона ответственности"],
+            purpose: "С самого начала закрепить владельца технической части."
+          }
+        ]
+      },
+      {
+        id: "P1",
+        name: "Пресейл / КП",
+        description: "Техническая оценка, риски, архитектура и подготовка техчасти КП.",
+        steps: [
+          {
+            id: "P1.01",
+            title: "Технический пресейл",
+            role: "ИТО",
+            participants: ["РП"],
+            input: "Назначенный техвладелец и исходные данные",
+            action: "Провести первичную техническую проработку решения.",
+            output: "Базовое техническое понимание объекта",
+            next: "P1.02",
+            artifacts: ["Технические вводные", "Набросок решения"],
+            purpose: "Сформировать первичный инженерный контур решения."
+          },
+          {
+            id: "P1.02",
+            title: "Оценка реализуемости и рисков",
+            role: "ИТО",
+            participants: ["РП", "Архитектор"],
+            input: "Первичная техпроработка",
+            action: "Оценить ограничения, реализуемость и технические риски.",
+            output: "Карта рисков и ограничений",
+            next: "P1.03",
+            artifacts: ["Перечень рисков", "Ограничения", "Комментарии по реализации"],
+            purpose: "Понять, можно ли делать предложение и на каких условиях."
+          },
+          {
+            id: "P1.03",
+            title: "Запрос КП у партнёров",
+            role: "Закупки",
+            participants: ["ИТО"],
+            input: "Понимание состава решения",
+            action: "Запросить стоимость, сроки и доступность у партнёров.",
+            output: "Коммерческие предложения партнёров",
+            next: "P1.04",
+            artifacts: ["Запросы поставщикам", "Полученные КП"],
+            purpose: "Собрать внешние параметры для технико-коммерческого расчёта."
+          },
+          {
+            id: "P1.04",
+            title: "Sanity-check закупок",
+            role: "ИТО",
+            participants: ["Закупки"],
+            input: "Коммерческие предложения партнёров",
+            action: "Проверить корректность подбора, совместимость и адекватность закупочной части.",
+            output: "Проверенная закупочная основа",
+            next: "P1.05",
+            artifacts: ["Проверенные позиции", "Комментарии по несовпадениям"],
+            purpose: "Не допустить конфликтов между техникой и закупкой."
+          },
+          {
+            id: "P1.05",
+            title: "Подготовка технической части КП",
+            role: "ИТО",
+            participants: ["РП"],
+            input: "Проверенная закупочная основа и техпроработка",
+            action: "Подготовить техническое описание решения для коммерческого предложения.",
+            output: "Техническая часть КП",
+            next: "P1.06",
+            artifacts: ["Техчасть КП", "Описание состава решения"],
+            purpose: "Зафиксировать, что именно компания предлагает заказчику."
+          },
+          {
+            id: "P1.06",
+            title: "Проверка архитектуры",
+            role: "Архитектор",
+            participants: ["ИТО"],
+            input: "Техническая часть КП",
+            action: "Проверить целостность архитектуры и отсутствие внутренних противоречий.",
+            output: "Подтверждённая архитектура",
+            next: "P1.08",
+            artifacts: ["Архитектурное заключение"],
+            purpose: "Убедиться, что решение целостное и не ломается на следующем шаге."
+          },
+          {
+            id: "P1.08",
+            title: "Freeze фиксация baseline",
+            role: "РП",
+            participants: ["ИТО", "Архитектор"],
+            input: "Подтверждённая архитектура",
+            action: "Зафиксировать базовую конфигурацию решения как исходную точку.",
+            output: "Baseline решения",
+            next: "P1.09",
+            artifacts: ["Зафиксированный baseline"],
+            purpose: "Убрать хаос и зафиксировать, от какой версии все дальше работают."
+          },
+          {
+            id: "P1.09",
+            title: "Сформировать команду и backlog",
+            role: "РП",
+            participants: ["Руководитель ИТО"],
+            input: "Зафиксированный baseline",
+            action: "Определить состав команды и список предстоящих задач.",
+            output: "Команда и backlog",
+            next: "P2.01",
+            artifacts: ["Состав участников", "Backlog"],
+            purpose: "Понять, кто дальше выполняет этапы и в какой последовательности."
+          }
+        ]
+      },
+      {
+        id: "P2",
+        name: "Документация",
+        description: "Организация, выпуск и контроль проектной документации.",
+        steps: [
+          {
+            id: "P2.01",
+            title: "Организация разработки ПРД",
+            role: "Руководитель ИТО",
+            participants: ["ИТО", "РП"],
+            input: "Команда и backlog",
+            action: "Запустить процесс подготовки проектной документации.",
+            output: "Организованный контур разработки ПРД",
+            next: "P2.02",
+            artifacts: ["План разработки ПРД"],
+            purpose: "Разложить работу по документации по исполнителям и правилам."
+          },
+          {
+            id: "P2.02",
+            title: "Разработка ПРД",
+            role: "ИТО",
+            participants: ["Архитектор"],
+            input: "План разработки ПРД и baseline",
+            action: "Подготовить комплект проектной документации.",
+            output: "Черновик ПРД",
+            next: "P2.03",
+            artifacts: ["Комплект ПРД"],
+            purpose: "Создать проектную документацию на основе baseline."
+          },
+          {
+            id: "P2.03",
+            title: "QA проектной документации",
+            role: "QA",
+            participants: ["ИТО"],
+            input: "Черновик ПРД",
+            action: "Проверить комплектность, логику и качество оформления документации.",
+            output: "Замечания QA / подтверждение качества",
+            next: "P2.05",
+            artifacts: ["Замечания QA", "Лист проверки"],
+            purpose: "Снизить ошибки до передачи дальше."
+          },
+          {
+            id: "P2.05",
+            title: "Архитектурный контроль ПРД",
+            role: "Архитектор",
+            participants: ["ИТО"],
+            input: "ПРД после QA",
+            action: "Проверить архитектурное соответствие проектной документации.",
+            output: "Архитектурно проверенная ПРД",
+            next: "P2.06",
+            artifacts: ["Заключение по архитектуре"],
+            purpose: "Подтвердить, что документация соответствует проектному решению."
+          },
+          {
+            id: "P2.06",
+            title: "ПРД согласовано",
+            role: "РП",
+            participants: ["ИТО", "Архитектор"],
+            input: "Архитектурно проверенная ПРД",
+            action: "Зафиксировать факт согласования проектной документации.",
+            output: "Согласованная ПРД",
+            next: "P3.01",
+            artifacts: ["Согласованный комплект ПРД"],
+            purpose: "Закрыть этап проектирования и дать основу для закупки."
+          }
+        ]
+      },
+      {
+        id: "P3",
+        name: "Спецификация / закупки",
+        description: "Подбор оборудования, изменения и сопровождение поставок.",
+        steps: [
+          {
+            id: "P3.01",
+            title: "Формирование спецификации под закупку",
+            role: "ИТО",
+            participants: ["Закупки"],
+            input: "Согласованная ПРД",
+            action: "Собрать закупочную спецификацию по утверждённому решению.",
+            output: "Спецификация под закупку",
+            next: "P3.02",
+            artifacts: ["Спецификация"],
+            purpose: "Перевести проектное решение в закупочную номенклатуру."
+          },
+          {
+            id: "P3.02",
+            title: "Подбор оборудования и альтернатив",
+            role: "ИТО",
+            participants: ["Закупки", "Архитектор"],
+            input: "Спецификация под закупку",
+            action: "Подобрать оборудование и при необходимости допустимые замены.",
+            output: "Подтверждённый подбор / варианты альтернатив",
+            next: "P3.03",
+            artifacts: ["Подбор оборудования", "Альтернативы"],
+            purpose: "Обеспечить реальную закупаемость и техническую совместимость."
+          },
+          {
+            id: "P3.03",
+            title: "Проверка влияния изменений",
+            role: "Архитектор",
+            participants: ["ИТО"],
+            input: "Альтернативы и изменения состава",
+            action: "Проверить, как изменения влияют на проектное решение.",
+            output: "Оценка влияния изменений",
+            next: "P3.04",
+            artifacts: ["Заключение по изменениям"],
+            purpose: "Не допустить незаметного разъезда решения при замене позиций."
+          },
+          {
+            id: "P3.04",
+            title: "Утверждение изменений",
+            role: "РП",
+            participants: ["ИТО", "Архитектор", "Закупки"],
+            input: "Оценка влияния изменений",
+            action: "Принять решение о допустимости изменений и зафиксировать его.",
+            output: "Утверждённые изменения",
+            next: "P3.05",
+            artifacts: ["Решение по изменениям", "Актуализированная спецификация"],
+            purpose: "Формально закрепить, что именно идёт в работу и закупку."
+          },
+          {
+            id: "P3.05",
+            title: "План закупок",
+            role: "Закупки",
+            participants: ["ИТО"],
+            input: "Утверждённые изменения",
+            action: "Сформировать план закупок, поставок и логики поставления оборудования.",
+            output: "План закупок",
+            next: "P3.06",
+            artifacts: ["График закупок", "План поставок"],
+            purpose: "Синхронизировать инженерную и закупочную части."
+          },
+          {
+            id: "P3.06",
+            title: "Контроль поставки",
+            role: "Закупки",
+            participants: ["ИТО"],
+            input: "План закупок",
+            action: "Сопровождать поставку и контролировать факт прихода оборудования.",
+            output: "Подтверждённая поставка / информация о расхождениях",
+            next: "P4.01",
+            artifacts: ["Информация о поставке", "Акты / реестр поставок"],
+            purpose: "Передать в монтаж корректный и подтверждённый комплект."
+          }
+        ]
+      },
+      {
+        id: "P4",
+        name: "Площадка / монтаж",
+        description: "Подготовка площадки и выполнение монтажа.",
+        steps: [
+          {
+            id: "P4.01",
+            title: "Подготовка площадки",
+            role: "Монтаж",
+            participants: ["РП", "ИТО"],
+            input: "Подтверждённая поставка и проектная база",
+            action: "Подготовить площадку и условия для выполнения монтажных работ.",
+            output: "Готовая площадка",
+            next: "P4.02",
+            artifacts: ["Акт готовности площадки", "План монтажа"],
+            purpose: "Сделать старт монтажа управляемым и не хаотичным."
+          },
+          {
+            id: "P4.02",
+            title: "Монтаж выполнен",
+            role: "Монтаж",
+            participants: ["ИТО"],
+            input: "Готовая площадка",
+            action: "Выполнить монтаж оборудования и кабельной / системной части.",
+            output: "Смонтированная система",
+            next: "P5.01",
+            artifacts: ["Результат монтажа", "Исполнительная информация по факту"],
+            purpose: "Передать систему на ПНР в физически собранном виде."
+          }
+        ]
+      },
+      {
+        id: "P5",
+        name: "ПНР / изменения",
+        description: "Интеграция, диагностика, выявление проблем и управление изменениями.",
+        steps: [
+          {
+            id: "P5.01",
+            title: "ПНР и интеграции",
+            role: "ПНР",
+            participants: ["ИТО"],
+            input: "Смонтированная система",
+            action: "Выполнить пусконаладку и интеграцию подсистем.",
+            output: "Рабочая версия системы после ПНР",
+            next: "P5.02",
+            artifacts: ["Протоколы ПНР", "Настройки / интеграции"],
+            purpose: "Перевести смонтированную систему в рабочее техническое состояние."
+          },
+          {
+            id: "P5.02",
+            title: "Проверка наличия проблем",
+            role: "ИТО",
+            participants: ["ПНР", "Монтаж"],
+            input: "Результат ПНР",
+            action: "Проверить, есть ли отклонения, ошибки и технические несоответствия.",
+            output: "Перечень выявленных проблем / подтверждение отсутствия проблем",
+            next: "P5.03",
+            artifacts: ["Список проблем", "Комментарий по отклонениям"],
+            purpose: "Отделить штатный результат от проблемной зоны."
+          },
+          {
+            id: "P5.03",
+            title: "Диагностика неисправностей",
+            role: "ИТО",
+            participants: ["ПНР", "Монтаж", "Поставщик"],
+            input: "Перечень выявленных проблем",
+            action: "Локализовать источник проблемы и определить причину неисправности.",
+            output: "Понятая причина проблемы",
+            next: "P5.04",
+            artifacts: ["Диагностическое заключение"],
+            purpose: "Чтобы изменения или исправления были осознанными, а не хаотичными."
+          },
+          {
+            id: "P5.04",
+            title: "Проверка необходимости изменений",
+            role: "ИТО",
+            participants: ["Архитектор", "РП"],
+            input: "Понятая причина проблемы",
+            action: "Определить, достаточно ли исправления или требуется изменение проектного решения.",
+            output: "Решение: исправление / изменение",
+            next: "P5.05",
+            artifacts: ["Решение по способу устранения"],
+            purpose: "Разделить эксплуатационную проблему и необходимость изменения системы."
+          },
+          {
+            id: "P5.05",
+            title: "Управление изменениями",
+            role: "РП",
+            participants: ["ИТО", "Архитектор"],
+            input: "Решение о необходимости изменений",
+            action: "Запустить и согласовать изменения в составе или логике решения.",
+            output: "Согласованное изменение / подтверждённое исправление",
+            next: "P5.06",
+            artifacts: ["Согласование изменений", "Актуализированная версия решения"],
+            purpose: "Сделать изменения контролируемыми и прозрачными для всех ролей."
+          },
+          {
+            id: "P5.06",
+            title: "Готовность к испытаниям",
+            role: "ИТО",
+            participants: ["ПНР", "РП"],
+            input: "Согласованное изменение или устранённая проблема",
+            action: "Подтвердить, что система готова к формальным испытаниям.",
+            output: "Готовность к испытаниям",
+            next: "P6.01",
+            artifacts: ["Подтверждение готовности"],
+            purpose: "Не передавать сырой результат на приёмочные действия."
+          }
+        ]
+      },
+      {
+        id: "P6",
+        name: "Испытания / приёмка",
+        description: "Критерии, проведение испытаний и техническая приёмка.",
+        steps: [
+          {
+            id: "P6.01",
+            title: "Определение критериев приёмки",
+            role: "РП",
+            participants: ["ИТО", "Заказчик"],
+            input: "Готовность к испытаниям",
+            action: "Зафиксировать критерии и правила приёмки результата.",
+            output: "Критерии приёмки",
+            next: "P6.02",
+            artifacts: ["Критерии приёмки", "Программа испытаний"],
+            purpose: "Чтобы результат проверялся по понятным и заранее согласованным правилам."
+          },
+          {
+            id: "P6.02",
+            title: "Проведение испытаний",
+            role: "ИТО",
+            participants: ["ПНР", "Заказчик"],
+            input: "Критерии приёмки",
+            action: "Провести испытания по согласованной программе.",
+            output: "Результаты испытаний",
+            next: "P6.03",
+            artifacts: ["Протокол испытаний"],
+            purpose: "Подтвердить работоспособность системы в формальном режиме."
+          },
+          {
+            id: "P6.03",
+            title: "Проверка результата испытаний",
+            role: "РП",
+            participants: ["ИТО", "Заказчик"],
+            input: "Результаты испытаний",
+            action: "Сопоставить фактический результат с критериями приёмки.",
+            output: "Решение по технической приёмке",
+            next: "P6.04",
+            artifacts: ["Решение по испытаниям", "Замечания / подтверждение"],
+            purpose: "Принять или вернуть результат на доработку по понятной логике."
+          },
+          {
+            id: "P6.04",
+            title: "Технически принято",
+            role: "Заказчик",
+            participants: ["РП", "ИТО"],
+            input: "Положительное решение по результатам испытаний",
+            action: "Зафиксировать техническое принятие результата.",
+            output: "Техническая приёмка",
+            next: "P7.01",
+            artifacts: ["Акт / подтверждение технической приёмки"],
+            purpose: "Завершить техническую часть перед закрывающими материалами."
+          }
+        ]
+      },
+      {
+        id: "P7",
+        name: "Исполнительная / закрытие",
+        description: "Исполнительная документация, инструкция и закрытие проекта.",
+        steps: [
+          {
+            id: "P7.01",
+            title: "Сбор исполнительной информации",
+            role: "ИТО",
+            participants: ["Монтаж", "ПНР"],
+            input: "Техническая приёмка",
+            action: "Собрать фактические данные о том, как объект реализован по итогу.",
+            output: "Комплект исполнительной информации",
+            next: "P7.02",
+            artifacts: ["Исполнительные схемы", "Фактические данные"],
+            purpose: "Зафиксировать реальное исполнение, а не только проектный замысел."
+          },
+          {
+            id: "P7.02",
+            title: "Обновление исполнительной документации",
+            role: "ИТО",
+            participants: ["Монтаж"],
+            input: "Комплект исполнительной информации",
+            action: "Внести фактические изменения в исполнительную документацию.",
+            output: "Актуализированная исполнительная документация",
+            next: "P7.03",
+            artifacts: ["Исполнительная документация"],
+            purpose: "Сделать комплект документов соответствующим факту."
+          },
+          {
+            id: "P7.03",
+            title: "QA исполнительной документации",
+            role: "QA",
+            participants: ["ИТО"],
+            input: "Актуализированная исполнительная документация",
+            action: "Проверить полноту, качество и корректность исполнительного комплекта.",
+            output: "Проверенный комплект исполнительной документации",
+            next: "P7.04",
+            artifacts: ["Лист проверки", "Замечания QA"],
+            purpose: "Не передать заказчику неполный или противоречивый комплект."
+          },
+          {
+            id: "P7.04",
+            title: "Техническая инструкция",
+            role: "ИТО",
+            participants: ["Эксплуатация"],
+            input: "Проверенный комплект исполнительной документации",
+            action: "Подготовить техническую инструкцию для эксплуатации.",
+            output: "Техническая инструкция",
+            next: "P7.05",
+            artifacts: ["Инструкция по эксплуатации / обслуживанию"],
+            purpose: "Передать не только комплект документов, но и понятные правила использования."
+          },
+          {
+            id: "P7.05",
+            title: "Эксплуатационная приёмка инструкции",
+            role: "Эксплуатация",
+            participants: ["ИТО"],
+            input: "Техническая инструкция",
+            action: "Проверить, что инструкция понятна и пригодна для практической эксплуатации.",
+            output: "Принятая инструкция",
+            next: "P7.06",
+            artifacts: ["Подтверждение приёмки инструкции"],
+            purpose: "Убедиться, что передаваемый материал пригоден для реальной эксплуатации."
+          },
+          {
+            id: "P7.06",
+            title: "Передача и закрытие проекта",
+            role: "РП",
+            participants: ["ИТО", "Заказчик"],
+            input: "Принятая инструкция и комплект исполнительной документации",
+            action: "Передать финальный комплект и зафиксировать закрытие проекта.",
+            output: "Закрытый проект",
+            next: "—",
+            artifacts: ["Финальный комплект", "Закрывающие документы"],
+            purpose: "Официально завершить процесс и снять конфликт по зонам ответственности."
+          }
+        ]
+      }
+    ];
+
+    const ROLE_ORDER = [
+      "ИТО",
+      "РП",
+      "Руководитель ИТО",
+      "Архитектор",
+      "Закупки",
+      "Монтаж",
+      "ПНР",
+      "QA",
+      "Заказчик",
+      "Эксплуатация",
+      "Поставщик"
+    ];
+
+    const state = {
+      currentScreen: "stages",
+      selectedRole: "ИТО",
+      query: "",
+      openedStages: new Set(["P0", "P1"])
+    };
+
+    const stageList = document.getElementById("stageList");
+    const roleButtons = document.getElementById("roleButtons");
+    const roleSteps = document.getElementById("roleSteps");
+    const miniMap = document.getElementById("miniMap");
+    const searchInput = document.getElementById("searchInput");
+
+    const tabs = Array.from(document.querySelectorAll(".tab"));
+    const navBtns = Array.from(document.querySelectorAll(".navBtn"));
+    const screens = {
+      stages: document.getElementById("screen-stages"),
+      role: document.getElementById("screen-role"),
+      map: document.getElementById("screen-map")
+    };
+
+    const sheet = document.getElementById("sheet");
+    const sheetBackdrop = document.getElementById("sheetBackdrop");
+    const sheetClose = document.getElementById("sheetClose");
+    const sheetId = document.getElementById("sheetId");
+    const sheetTitle = document.getElementById("sheetTitle");
+    const sheetSubtitle = document.getElementById("sheetSubtitle");
+    const sheetBody = document.getElementById("sheetBody");
+    const openHelpBtn = document.getElementById("openHelpBtn");
+
+    function getAllSteps(){
+      return DATA.flatMap(stage => stage.steps.map(step => ({...step, stageId: stage.id, stageName: stage.name})));
+    }
+
+    function findStep(stepId){
+      return getAllSteps().find(s => s.id === stepId);
+    }
+
+    function stageLabel(stage){
+      return `${stage.id} — ${stage.name}`;
+    }
+
+    function normalize(str){
+      return (str || "").toLowerCase().trim();
+    }
+
+    function includesQuery(text, query){
+      return normalize(text).includes(normalize(query));
+    }
+
+    function stepMatches(step, query){
+      if(!query) return true;
+      const fields = [
+        step.id,
+        step.title,
+        step.role,
+        step.input,
+        step.action,
+        step.output,
+        step.next,
+        step.purpose,
+        ...(step.participants || []),
+        ...((step.artifacts || []))
+      ];
+      return fields.some(v => includesQuery(String(v), query));
+    }
+
+    function openScreen(screenName){
+      state.currentScreen = screenName;
+
+      tabs.forEach(btn => btn.classList.toggle("active", btn.dataset.screen === screenName));
+      navBtns.forEach(btn => btn.classList.toggle("active", btn.dataset.screen === screenName));
+
+      Object.entries(screens).forEach(([key, el]) => {
+        el.classList.toggle("active", key === screenName);
+      });
+    }
+
+    function renderStages(){
+      const query = state.query;
+      stageList.innerHTML = "";
+
+      DATA.forEach(stage => {
+        const visibleSteps = stage.steps.filter(step => stepMatches(step, query));
+        const showStage = !query || visibleSteps.length > 0 || includesQuery(stage.name, query) || includesQuery(stage.id, query);
+
+        if(!showStage) return;
+
+        const card = document.createElement("div");
+        card.className = "stageCard" + (state.openedStages.has(stage.id) || query ? " expanded" : "");
+
+        const head = document.createElement("div");
+        head.className = "stageHead";
+        head.innerHTML = `
+          <div class="stageIndex">${stage.id}</div>
+          <div class="stageMeta">
+            <h3 class="stageName">${stage.name}</h3>
+            <div class="stageDesc">${stage.description}</div>
+          </div>
+          <div class="stageArrow">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </div>
+        `;
+
+        head.addEventListener("click", () => {
+          if(query) return;
+          if(state.openedStages.has(stage.id)){
+            state.openedStages.delete(stage.id);
+          } else {
+            state.openedStages.add(stage.id);
+          }
+          renderStages();
+        });
+
+        const body = document.createElement("div");
+        body.className = "stageBody";
+
+        const stepListEl = document.createElement("div");
+        stepListEl.className = "stepList";
+
+        visibleSteps.forEach(step => {
+          stepListEl.appendChild(buildStepCard(step, stage));
+        });
+
+        body.appendChild(stepListEl);
+        card.append(head, body);
+        stageList.appendChild(card);
+      });
+
+      if(!stageList.children.length){
+        stageList.innerHTML = `<div class="empty">Ничего не найдено. Попробуй другой запрос.</div>`;
+      }
+    }
+
+    function buildStepCard(step, stage){
+      const stepEl = document.createElement("div");
+      stepEl.className = "stepCard";
+      stepEl.innerHTML = `
+        <div class="stepId">${step.id}</div>
+        <div class="stepMain">
+          <h4 class="stepTitle">${step.title}</h4>
+          <div class="stepMini">
+            <span class="mini"><strong>Роль</strong>${step.role}</span>
+            <span class="mini"><strong>Этап</strong>${stage.id}</span>
+            <span class="mini"><strong>Дальше</strong>${step.next || "—"}</span>
+          </div>
+        </div>
+      `;
+      stepEl.addEventListener("click", () => openStep(step.id));
+      return stepEl;
+    }
+
+    function renderRoleButtons(){
+      roleButtons.innerHTML = "";
+      ROLE_ORDER.forEach(role => {
+        const btn = document.createElement("button");
+        btn.className = "roleBtn" + (state.selectedRole === role ? " active" : "");
+        btn.textContent = role;
+        btn.addEventListener("click", () => {
+          state.selectedRole = role;
+          renderRoleButtons();
+          renderRoleSteps();
+        });
+        roleButtons.appendChild(btn);
+      });
+    }
+
+    function renderRoleSteps(){
+      const query = state.query;
+      roleSteps.innerHTML = "";
+
+      const matched = getAllSteps().filter(step => {
+        const byRole = step.role === state.selectedRole || (step.participants || []).includes(state.selectedRole);
+        return byRole && stepMatches(step, query);
+      });
+
+      if(!matched.length){
+        roleSteps.innerHTML = `<div class="empty">Для роли <strong>${state.selectedRole}</strong> подходящих шагов не найдено.</div>`;
+        return;
+      }
+
+      matched.forEach(step => {
+        const stage = DATA.find(s => s.id === step.stageId);
+        const stepEl = buildStepCard(step, stage);
+        roleSteps.appendChild(stepEl);
+      });
+    }
+
+    function renderMap(){
+      const query = state.query;
+      miniMap.innerHTML = "";
+
+      DATA.forEach(stage => {
+        const visibleSteps = stage.steps.filter(step => stepMatches(step, query));
+        const showStage = !query || visibleSteps.length > 0 || includesQuery(stage.name, query) || includesQuery(stage.id, query);
+
+        if(!showStage) return;
+
+        const block = document.createElement("div");
+        block.className = "mapStage";
+        block.innerHTML = `
+          <div class="mapStageCard">
+            <h3 class="mapStageName">${stage.id} — ${stage.name}</h3>
+            <div class="mapStepRow"></div>
+          </div>
+        `;
+        const row = block.querySelector(".mapStepRow");
+
+        visibleSteps.forEach(step => {
+          const tag = document.createElement("button");
+          tag.className = "mapStep";
+          tag.innerHTML = `<strong>${step.id}</strong>${step.title}`;
+          tag.addEventListener("click", () => openStep(step.id));
+          row.appendChild(tag);
+        });
+
+        miniMap.appendChild(block);
+      });
+
+      if(!miniMap.children.length){
+        miniMap.innerHTML = `<div class="empty">По карте ничего не найдено.</div>`;
+      }
+    }
+
+    function openStep(stepId){
+      const step = findStep(stepId);
+      if(!step) return;
+
+      const stage = DATA.find(s => s.id === step.stageId);
+      const nextStep = step.next && step.next !== "—" ? findStep(step.next) : null;
+
+      sheetId.textContent = step.id;
+      sheetTitle.textContent = step.title;
+      sheetSubtitle.textContent = `${stage.id} — ${stage.name}`;
+
+      sheetBody.innerHTML = `
+        <div class="infoGrid">
+          <div class="infoCard">
+            <div class="infoLabel">Основная роль</div>
+            <div class="infoValue">${step.role}</div>
+          </div>
+          <div class="infoCard">
+            <div class="infoLabel">Следующий шаг</div>
+            <div class="infoValue">${step.next || "—"}</div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h4 class="blockTitle">Зачем нужен шаг</h4>
+          <p class="blockText">${step.purpose || "—"}</p>
+        </div>
+
+        <div class="block">
+          <h4 class="blockTitle">Цепочка ответственности</h4>
+          <div class="chain">
+            <div class="chainItem">
+              <div class="chainKey">Вход</div>
+              <div class="chainVal">${step.input || "—"}</div>
+            </div>
+            <div class="chainItem">
+              <div class="chainKey">Действие</div>
+              <div class="chainVal">${step.action || "—"}</div>
+            </div>
+            <div class="chainItem">
+              <div class="chainKey">Выход</div>
+              <div class="chainVal">${step.output || "—"}</div>
+            </div>
+            <div class="chainItem">
+              <div class="chainKey">Дальше</div>
+              <div class="chainVal">${nextStep ? `${nextStep.id} — ${nextStep.title}` : (step.next || "—")}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h4 class="blockTitle">Участвуют</h4>
+          <div class="tagRow">
+            <span class="tag">${step.role}</span>
+            ${(step.participants || []).map(role => `<span class="tag">${role}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="block">
+          <h4 class="blockTitle">Артефакты / результат</h4>
+          <div class="tagRow">
+            ${(step.artifacts || []).map(item => `<span class="tag">${item}</span>`).join("") || `<span class="tag">Не указано</span>`}
+          </div>
+        </div>
+
+        <div class="actionRow">
+          <button class="actionBtn" id="openNextBtn">Открыть следующий</button>
+          <button class="actionBtn" id="showStageBtn">Показать этап</button>
+        </div>
+
+        <div class="note">
+          Это экран не про статус проекта, а про границы ответственности:
+          <strong>кто принимает вход</strong>, <strong>что делает</strong> и <strong>кому передаёт дальше</strong>.
+        </div>
+      `;
+
+      const openNextBtn = document.getElementById("openNextBtn");
+      const showStageBtn = document.getElementById("showStageBtn");
+
+      openNextBtn.addEventListener("click", () => {
+        if(nextStep) {
+          openStep(nextStep.id);
+        }
+      });
+
+      if(!nextStep){
+        openNextBtn.disabled = true;
+        openNextBtn.style.opacity = ".45";
+        openNextBtn.style.cursor = "default";
+      }
+
+      showStageBtn.addEventListener("click", () => {
+        closeSheet();
+        openScreen("stages");
+        state.openedStages.add(stage.id);
+        renderStages();
+        const allStageCards = Array.from(document.querySelectorAll(".stageCard"));
+        const targetCard = allStageCards.find(card => {
+          const title = card.querySelector(".stageName")?.textContent || "";
+          return title === stage.name;
+        });
+        if(targetCard){
+          targetCard.scrollIntoView({behavior:"smooth", block:"start"});
+        }
+      });
+
+      sheet.classList.add("open");
+      sheetBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSheet(){
+      sheet.classList.remove("open");
+      sheetBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function showHelp(){
+      sheetId.textContent = "INFO";
+      sheetTitle.textContent = "Как пользоваться";
+      sheetSubtitle.textContent = "Логика мобильного интерфейса";
+
+      sheetBody.innerHTML = `
+        <div class="block">
+          <h4 class="blockTitle">Что это</h4>
+          <p class="blockText">
+            Это не диаграмма ради диаграммы. Это мобильный инструмент,
+            который помогает сотруднику быстро понять:
+            <strong>что на нём</strong>, <strong>что он получает на вход</strong>,
+            <strong>что обязан выдать на выход</strong> и <strong>кто следующий</strong>.
+          </p>
+        </div>
+
+        <div class="block">
+          <h4 class="blockTitle">Разделы</h4>
+          <div class="chain">
+            <div class="chainItem">
+              <div class="chainKey">Этапы</div>
+              <div class="chainVal">Полный список P0–P7 со всеми шагами.</div>
+            </div>
+            <div class="chainItem">
+              <div class="chainKey">Моя роль</div>
+              <div class="chainVal">Фильтр только по шагам выбранной роли.</div>
+            </div>
+            <div class="chainItem">
+              <div class="chainKey">Карта</div>
+              <div class="chainVal">Компактный обзор всего процесса без перегруза BPMN-схемой.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h4 class="blockTitle">Где менять содержимое</h4>
+          <p class="blockText">
+            Все шаги, роли, входы, выходы и артефакты лежат в JS-массиве
+            <strong>DATA</strong> внутри этого файла.
+            Если хочешь — дальше можно добавить:
+            чек-листы, документы, RACI, ссылки на Bitrix и цветовые роли.
+          </p>
+        </div>
+      `;
+
+      sheet.classList.add("open");
+      sheetBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function renderAll(){
+      renderStages();
+      renderRoleButtons();
+      renderRoleSteps();
+      renderMap();
+    }
+
+    tabs.forEach(btn => btn.addEventListener("click", () => openScreen(btn.dataset.screen)));
+    navBtns.forEach(btn => btn.addEventListener("click", () => openScreen(btn.dataset.screen)));
+
+    searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderAll();
+    });
+
+    sheetClose.addEventListener("click", closeSheet);
+    sheetBackdrop.addEventListener("click", closeSheet);
+    openHelpBtn.addEventListener("click", showHelp);
+
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") closeSheet();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
